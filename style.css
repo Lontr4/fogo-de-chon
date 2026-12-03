@@ -706,3 +706,36 @@ body {
     margin-left: 0;
   }
 }
+/* Remove o quadrado azul padrão ao tocar em botões no telemóvel */
+button, a, .store {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 400px) {
+  .nav-logo img {
+    height: 36px;
+  }
+
+  .lang-btn {
+    padding: 3px 6px;
+    font-size: 0.65rem;
+  }
+
+  .nav-socials a {
+    width: 26px;
+    height: 26px;
+  }
+
+  .hero-slider {
+    height: 300px;
+    padding: 0 38px;
+  }
+
+  .slide-content h1 {
+    font-size: 1.25rem;
+  }
+
+  .cut-rect {
+    flex: 0 0 82%;
+  }
+}

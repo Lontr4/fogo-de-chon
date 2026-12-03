@@ -289,6 +289,24 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'ArrowRight') nextSlide();
     else if (e.key === 'ArrowLeft') prevSlide();
   });
+  // Suporte para arrastar com o dedo (Swipe) no telemóvel
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  if (heroSection) {
+    heroSection.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    heroSection.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      if (touchStartX - touchEndX > 45) {
+        nextSlide(); // Arrastou para a esquerda -> próximo slide
+      } else if (touchEndX - touchStartX > 45) {
+        prevSlide(); // Arrastou para a direita -> slide anterior
+      }
+    }, { passive: true });
+  }
 
   // =========================================================
   // 2. INTERAÇÃO ENTRE AS 3 UNIDADES E O MAPA
