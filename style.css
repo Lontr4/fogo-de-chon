@@ -655,75 +655,294 @@ body {
   transform: translateY(-3px);
 }
 
-/* RESPONSIVO PARA CELULAR */
+/* =========================================================
+   RESPONSIVO PARA CELULAR E TABLET
+   ========================================================= */
 @media (max-width: 768px) {
+  /* 1. NAVBAR MOBILE EM 1 ÚNICA LINHA HARMONIOSA */
   .navbar {
-    flex-direction: column;
-    gap: 12px;
-    padding: 16px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    min-height: 56px;
+    background: #0d0d0d;
   }
-  .nav-logo,
-  .nav-right {
+
+  .nav-logo {
     position: static;
+    flex-shrink: 0;
   }
+
+  /* Aproxima o ícone para compensar margens pretas da imagem */
   .nav-logo img {
-    height: 48px;
+    height: 44px;
+    width: auto;
+    transform: scale(1.25);
+    transform-origin: left center;
   }
-  .cards-section,
-  .contact-box,
+
+  /* Links alinhados na mesma linha à direita */
+  .nav-links {
+    order: 0;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    color: #e5e5e5;
+    white-space: nowrap;
+  }
+
+  /* Move o seletor de idiomas para o canto inferior esquerdo flutuante */
+  .nav-right {
+    position: fixed;
+    left: 14px;
+    bottom: 14px;
+    right: auto;
+    z-index: 999;
+    background: rgba(18, 18, 18, 0.92);
+    border: 1px solid rgba(200, 75, 49, 0.6);
+    border-radius: 24px;
+    padding: 2px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(6px);
+  }
+
+  /* Esconde ícones sociais repetidos no topo (já estão no rodapé) */
+  .nav-socials {
+    display: none;
+  }
+
+  .lang-switcher {
+    border: none;
+    background: transparent;
+    padding: 2px;
+  }
+
+  .lang-btn {
+    padding: 5px 9px;
+    font-size: 0.72rem;
+  }
+
+  /* 2. HERO SLIDER PROPORCIONAL NO CELULAR */
+  .hero-slider {
+    height: 340px;
+    padding: 0 46px;
+  }
+
+  .slide-content h1 {
+    font-size: 1.45rem;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+  }
+
+  .slide-content p {
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: #e5e5e5;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  }
+
+  .hero-slider .arrow {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hero-slider .left { left: 10px; }
+  .hero-slider .right { right: 10px; }
+
+  /* 3. CARDS DE DESTAQUE */
+  #destaques {
+    min-height: auto;
+    padding: 44px 16px;
+  }
+
+  .cards-section {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .card {
+    background: rgba(15, 15, 15, 0.72);
+    border: 1px solid rgba(224, 90, 54, 0.25);
+    border-radius: 10px;
+    padding: 20px 18px;
+    backdrop-filter: blur(4px);
+  }
+
+  /* 4. SELETOR DE CORTES DESLIZÁVEL */
+  #sobre.container {
+    min-height: auto;
+    padding: 36px 16px;
+  }
+
+  .cuts-selector h2 {
+    font-size: 1.3rem;
+  }
+
+  .cuts-list {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 10px;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cuts-list::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .cuts-list::-webkit-scrollbar-thumb {
+    background: #c84b31;
+    border-radius: 4px;
+  }
+
+  .cut-rect {
+    flex: 0 0 74%;
+    min-width: 215px;
+    scroll-snap-align: start;
+    min-height: 76px;
+    padding: 12px 14px;
+  }
+
+  .about-gallery {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    gap: 10px;
+  }
+
+  .photo-tall {
+    height: 220px;
+  }
+
+  .photo-stack {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 135px;
+    gap: 10px;
+  }
+
+  .photo-square {
+    height: 135px;
+  }
+
+  /* 5. SEÇÃO UNIDADES */
+  .units-viewport {
+    min-height: auto;
+    padding-top: 24px;
+  }
+
+  .section-divider {
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .divider-title h3 {
+    font-size: 1.1rem;
+  }
+
   .stores-diagonal {
     grid-template-columns: 1fr;
     grid-template-rows: auto;
   }
+
   .stores-diagonal::after {
     display: none;
   }
-  .cuts-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .about-gallery {
-    grid-template-columns: 1fr;
-    height: auto;
-  }
-  .photo-tall {
-    height: 240px;
-  }
-  .photo-square {
-    height: 160px;
-  }
+
   .store {
-    height: 260px;
-    padding: 28px 24px;
+    height: 230px;
+    padding: 24px 20px;
     align-items: flex-start;
     text-align: left;
+    border-top: 1px solid rgba(224, 90, 54, 0.2);
   }
+
+  .store-1 .store-info,
   .store-2 .store-info,
   .store-3 .store-info {
     align-items: flex-start;
   }
+
+  .store h2 {
+    font-size: 1.45rem;
+  }
+
   .store-2 h2::after,
   .store-3 h2::after {
     margin-left: 0;
   }
+
+  .store .address {
+    font-size: 0.84rem;
+  }
+
+  /* 6. CONTATO E MAPA */
+  .contact-section.container {
+    padding: 40px 16px;
+  }
+
+  .contact-section h2 {
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+  }
+
+  .contact-box {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 14px;
+  }
+
+  .info-item {
+    font-size: 0.88rem;
+    padding: 12px;
+  }
+
+  .contact-map {
+    min-height: 220px;
+  }
+
+  /* 7. BOTÃO TOPO E ESPAÇO PARA NÃO TAPAR O RODAPÉ */
+  .footer {
+    padding-bottom: 74px;
+  }
+
+  .back-to-top {
+    right: 14px;
+    bottom: 14px;
+    padding: 9px 13px;
+    font-size: 0.76rem;
+  }
 }
+
 /* Remove o quadrado azul padrão ao tocar em botões no telemóvel */
 button, a, .store {
   -webkit-tap-highlight-color: transparent;
 }
 
 @media (max-width: 400px) {
-  .nav-logo img {
-    height: 36px;
+  .nav-links {
+    gap: 10px;
   }
 
-  .lang-btn {
-    padding: 3px 6px;
-    font-size: 0.65rem;
-  }
-
-  .nav-socials a {
-    width: 26px;
-    height: 26px;
+  .nav-links a {
+    font-size: 0.72rem;
   }
 
   .hero-slider {
